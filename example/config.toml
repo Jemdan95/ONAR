@@ -1,0 +1,47 @@
+# Paths are relative to this file. Model databases may be shared by many runs.
+mode = "joint"
+observations = "observations.csv"
+filters = "filters.csv"
+output = "../results"
+
+[data]
+# Leave empty to use the environment variable with the same name.
+picaso_refdata = ""
+PICASO_CK_DB = ""
+PYSYN_CDBS = ""
+VIRGA_MIEFF = "virga"  # Bundled example condensates
+
+[model]
+pt_file = "pt.csv"
+wave_range = [0.35, 1.80]       # micrometres
+star_temperature_k = 6441.0
+star_mass_msun = 1.262
+star_radius_rsun = 1.3223
+star_metallicity = 0.0           # [M/H], dex; used by PICASO
+weight_temperature_k = 6280.0    # CK04 photon weights, historical F6V mapping
+weight_logg = 4.3
+weight_metallicity = 0.0
+system_distance_pc = 3.0
+orbit_radius_au = 1.6
+cloud_kzz_cm2_s = 1.0e9
+cloud_condensates = ["H2O", "MnS", "Mg2SiO4", "Al2O3"]
+
+[priors]
+# [lower, upper, density]; log_uniform means p(x) proportional to 1/x.
+teff_k = [500.0, 1800.0, "uniform"]
+radius_rjup = [0.5, 2.5, "uniform"]
+logg_cgs = [3.0, 5.5, "uniform"]
+cloud_fsed = [0.3, 5.0, "uniform"]
+cloud_metallicity_xsolar = [0.1, 10.0, "log_uniform"]
+mass_mjup = [0.1, 80.0]         # hard cut on the derived mass
+
+[sampler]
+# Short demonstration. Extend and check convergence for scientific inference.
+walkers = 12
+steps = 6
+burn = 2
+thin = 1
+seed = 12345
+# Order: Teff, radius, log g, fsed, cloud metallicity.
+center = [1000.0, 1.3, 3.884875, 1.0, 1.0]
+width = [80.0, 0.08, 0.08, 0.25, 0.20]   # last width is in log10 units

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onar"
+version = "0.1.0"
+description = "Optical and near-infrared photometric atmospheric retrieval for directly imaged planets"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+authors = [{ name = "Yiming Zhu" }]
+requires-python = ">=3.11"
+classifiers = [
+"Intended Audience :: Science/Research",
+"Programming Language :: Python :: 3.11",
+"Topic :: Scientific/Engineering :: Astronomy",
+]
+dependencies = [
+"numpy>=2",
+"scipy",
+"pandas",
+"astropy",
+"matplotlib",
+"picaso4.1",
+"virga-exo2.0.2",
+"emcee>=3.1,<4",
+"corner>=2.2,<3",
+"tqdm",
+]
+
+[project.urls]
+Repository = "https://github.com/Jemdan95/ONAR"
+Issues = "https://github.com/Jemdan95/ONAR/issues"
+
+[tool.setuptools]
+packages = ["onar"]
